@@ -1,0 +1,27 @@
+/* ---------------- Definitions space ----------------- */
+
+
+/* ------------------- Rules space -------------------- */
+
+
+%%
+^aa(a|b)*$ {printf("Token1: %s\n", yytext);}
+^(a|b)*aaa(a|b)*$ {printf("Token2: %s\n", yytext);}
+^(a|b)*aa(a|b)*$ {printf("Token3: %s\n", yytext);}
+^(aa|ab|ba|bb)*$ {printf("Token4: %s\n", yytext);}
+^b*(ab*ab*)*$ {printf("Token5: %s\n", yytext);}
+^((a|b){5})*$ {printf("Token6: %s\n", yytext);}
+^(b*(a|aa)?b*)*$ {printf("Token7: %s\n", yytext);}
+.|\n {} // default rule (always include to match all other strings)
+%%
+
+
+/* ----------------- User code space ------------------ */
+int main() {
+	yylex();
+        return 0;
+}
+
+int yywrap() {
+    return 1; // Indicates end of input
+}
